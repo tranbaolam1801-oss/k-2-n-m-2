@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Chương 2", "Chương 2", "{EF268176-9CDF-2567-42B7-1490D7B10D59}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vidu", "Chương 2\Vidu\Vidu.csproj", "{AC3864B7-E188-EA31-5BD0-B19F2A939EE8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AC3864B7-E188-EA31-5BD0-B19F2A939EE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC3864B7-E188-EA31-5BD0-B19F2A939EE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC3864B7-E188-EA31-5BD0-B19F2A939EE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC3864B7-E188-EA31-5BD0-B19F2A939EE8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AC3864B7-E188-EA31-5BD0-B19F2A939EE8} = {EF268176-9CDF-2567-42B7-1490D7B10D59}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7A08D596-8953-4B53-B291-D0CDE102DA06}
+	EndGlobalSection
+EndGlobal

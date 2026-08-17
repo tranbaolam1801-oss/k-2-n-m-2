@@ -1,0 +1,182 @@
+﻿-- NHẬP DỮ LIỆU
+INSERT INTO HOCPHAN
+VALUES ('KTT', N'Không tập trung', 3)
+--
+SELECT * INTO LOPDL01
+FROM SINHVIEN
+WHERE MALOP = 'DL01'
+--
+INSERT INTO LOPDL01
+SELECT *
+FROM SINHVIEN
+WHERE MALOP = 'DL01'
+--
+SELECT * INTO LOPDL02
+FROM SINHVIEN
+WHERE 1 = 0
+-- Cập nhật dữ liệu (UPDATE)
+UPDATE HOCPHAN
+SET TENHOCPHAN = N'Điện thoại', TINCHI = 15
+WHERE MAHOCPHAN = 'KTT'
+--
+UPDATE DIEMTHI
+SET DIEM = 
+CASE
+	WHEN DIEM >= 9 THEN 10
+	ELSE DIEM + 1
+END
+WHERE MAHOCPHAN = 'TINVP'
+
+SELECT *
+FROM DIEMTHI
+WHERE MAHOCPHAN = 'SQL'
+-- 
+SELECT MASV, HODEM, TEN,
+CASE
+	WHEN GIOITINH = 1 THEN N'Nam'
+	WHEN GIOITINH = 0 THEN N'Nữ'
+	ELSE N'Không xác định'
+END N'GIỚI TÍNH'
+FROM SINHVIEN
+--Xóa dữ liệu 
+DELETE FROM SINHVIEN
+WHERE MASV NOT IN (SELECT DISTINCT MASV
+				   FROM DIEMTHI)
+-- Muốn sử dụng TRUNCATE phải xóa tất cả khóa ngoại tham chiếu đến bảng TRUNCATE
+TRUNCATE TABLE LOPDL01
+-- Thêm cột
+ALTER TABLE LOPDL01 ADD GHICHU nvarchar(50)
+--Nội dung 3: Viết câu lệnh T-SQL dùng để chèn dữ liệu theo các yêu cầu sau:
+--1. Chèn thêm 1 dòng dữ liệu vào bảng HOCPHAN, LOP, DIEMTHI với dữ liệu phù hợp.
+SELECT * FROM HOCPHAN
+-- 
+INSERT INTO HOCPHAN(MAHOCPHAN, TENHOCPHAN, TINCHI)
+VALUES ('cslt', N'Cơ sở lập trình', 3)
+--
+SELECT * FROM LOP
+--
+INSERT INTO LOP(MALOP, TENLOP, KHOAHOC, HEDAOTAO, NAMNHAPHOC, MAKHOA)
+VALUES ('lt03', N'Lập trình 3', 3, N'Chính quy', 2009, 'khmt')
+--
+SELECT * FROM DIEMTHI
+--
+INSERT INTO DIEMTHI(MAHOCPHAN, MASV, LANTHI, DIEM)
+VALUES ('cslt', 'dl01-001', 1, 10)
+--2. Tạo một bảng có tên là LOPDL01 có cấu trúc giống như bảng SINHVIEN nhưng không chứa dữ liệu (sử dụng câu lệnh Select). Chèn tất cả sinh viên lớp Dữ liệu 01 trong SINHVIEN vào bảng LOPDL01
+SELECT * INTO LOPDL01
+FROM SINHVIEN
+WHERE 1 = 0 
+--
+INSERT INTO LOPDL01
+SELECT *
+FROM SINHVIEN
+WHERE MALOP = 'dl01'
+--
+SELECT * FROM LOPDL01
+--Nội dung 4: Viết câu lệnh T-SQL dùng để cập nhật dữ liệu theo các yêu cầu sau:
+--1. Sửa số điện thoại của khoa Khoa học Máy tính thành ‘0511-3962962-485’
+UPDATE KHOA
+SET DIENTHOAI = '0511-3962962-485'
+WHERE TENKHOA = N'Khoa học Máy tính'
+--
+SELECT * FROM KHOA
+--2. Cập nhật ngày sinh của sinh viên có mã là dl01-001 thành 2/1/1983.
+UPDATE SINHVIEN
+SET NGAYSINH = '1983-01-02'
+WHERE MASV = 'dl01-001'
+--
+SELECT * FROM SINHVIEN
+--3. Tăng 1 điểm cho những học phần có số tín chỉ lớn hơn 2.
+UPDATE DT
+SET DIEM = 
+CASE 
+	WHEN DIEM >= 9 THEN 10
+	ELSE DIEM + 1
+END
+FROM DIEMTHI DT JOIN HOCPHAN HP ON DT.MAHOCPHAN = HP.MAHOCPHAN
+WHERE TINCHI > 2
+--
+SELECT HP.*, DIEM
+FROM DIEMTHI DT JOIN HOCPHAN HP ON DT.MAHOCPHAN = HP.MAHOCPHAN
+--4. Trong bảng LOPDL01, tạo thêm cột GHICHU có kiểu dữ liệu là nvarchar(50). Viết lệnh cập nhật cho cột ghi chú là Nam nếu giới tính là 1 và là Nữ nếu giới tính là 0.
+ALTER TABLE LOPDL01 ADD GHICHU nvarchar(50)
+UPDATE LOPDL01
+SET GHICHU =
+CASE		
+	WHEN GIOITINH = 1 THEN N'Nam'
+	WHEN GIOITINH = 0 THEN N'Nữ'
+END
+--
+SELECT * FROM LOPDL01
+--5. Cập nhật lại cột GHICHU bằng cột TENLOP lấy từ bảng LOP.
+UPDATE DL1
+SET GHICHU = TENLOP
+FROM LOPDL01 DL1 JOIN LOP L ON DL1.MALOP = L.MALOP 
+--
+SELECT * FROM LOPDL01
+--6. Cập nhật lại cột GHICHU bằng cột TENKHOA lấy từ bảng KHOA.
+UPDATE DL1
+SET GHICHU = TENKHOA
+FROM LOPDL01 DL1 JOIN LOP L ON DL1.MALOP = L.MALOP
+				 JOIN KHOA K ON L.MAKHOA = K.MAKHOA
+--
+SELECT * FROM LOPDL01
+--7. Tăng 1 điểm cho tất cả sinh viên lớp có mã là dh01 thi học phần có mã là tinvp. Lưu ý: những giá trị điểm >=9 sẽ được cập nhật bằng 10.
+UPDATE DT
+SET DIEM =
+CASE
+	WHEN DIEM >= 9 THEN 10
+	ELSE DIEM + 1
+END
+FROM DIEMTHI DT JOIN SINHVIEN SV ON DT.MASV = SV.MASV
+WHERE MALOP = 'dl01' AND MAHOCPHAN = 'tinvp'
+--
+SELECT MALOP, DT.*
+FROM DIEMTHI DT JOIN SINHVIEN SV ON DT.MASV = SV.MASV
+WHERE MALOP = 'dl01' AND MAHOCPHAN = 'tinvp'
+
+--1.	Xóa tất cả điểm thi của sinh viên có mã dl01-001.
+SELECT *
+FROM DIEMTHI
+--
+DELETE 
+FROM DIEMTHI
+WHERE MASV = 'dl01-001'
+--2.	Xóa điểm thi của sinh viên nữ.
+SELECT SV.MASV, HODEM + ' ' + TEN 'HO VA TEN', GIOITINH, DIEM
+FROM SINHVIEN SV JOIN DIEMTHI DT ON SV.MASV = DT.MASV
+--
+DELETE DT
+FROM SINHVIEN SV JOIN DIEMTHI DT ON SV.MASV = DT.MASV
+WHERE GIOITINH = 0
+--3.	Xóa khỏi bảng SINHVIEN những sinh viên chưa tham gia thi.
+SELECT SV.*, DT.*
+FROM SINHVIEN SV LEFT JOIN DIEMTHI DT ON SV.MASV = DT.MASV
+WHERE DIEM IS NULL
+--
+DELETE SV
+FROM SINHVIEN SV LEFT JOIN DIEMTHI DT ON SV.MASV = DT.MASV
+WHERE DT.MASV IS NULL
+--
+DELETE
+FROM SINHVIEN
+WHERE MASV NOT IN
+				(SELECT MASV
+				FROM DIEMTHI)
+--4.	Xóa toàn bộ dữ liệu của bảng DIEMTHI.
+SELECT * FROM DIEMTHI
+--
+DELETE FROM DIEMTHI
+--5.	Xóa toàn bộ dữ liệu của bảng SINHVIEN sử dụng lệnh Truncate. HD: Xóa tất cả các khóa ngoại tham chiếu đến bảng SINHVIEN trước khi thực hiện lệnh Truncate.
+SELECT * FROM SINHVIEN
+--
+ALTER TABLE DIEMTHI DROP CONSTRAINT FK_DIEMTHI_SINHVIEN
+TRUNCATE TABLE SINHVIEN
+-- Thêm lại khóa ngoại vào bảng DIEMTHI
+ALTER TABLE DIEMTHI ADD CONSTRAINT FK_DIEMTHI_SINHVIEN FOREIGN KEY (MASV) REFERENCES SINHVIEN(MASV)
+-- Xóa dữ liệu tất cả các bảng
+DELETE FROM HOCPHAN
+DELETE FROM DIEMTHI
+DELETE FROM SINHVIEN
+DELETE FROM LOP
+DELETE FROM KHOA

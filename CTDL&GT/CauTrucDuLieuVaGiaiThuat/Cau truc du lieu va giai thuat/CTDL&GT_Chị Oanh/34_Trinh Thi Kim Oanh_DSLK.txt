@@ -1,0 +1,171 @@
+#CÁCH CỦA TRIỀU
+
+# class sv:
+#      def __init__(self, masv, name, m1, m2):
+#           self.masv=masv
+#           self.name=name
+#           self.m1=m1
+#           self.m2=m2
+#           self.mavg=None
+#      def dtb(self):
+#           self.mavg=(self.m1+self.m2)/2
+#      def xuat(self):
+#           print(self.masv,self.name,self.m1,self.m2,self.mavg)
+# class dssv:
+#      dssv=[]
+#      def nhap(self):
+#           while True:
+#                masv=int(input('msv: '))
+#                name=input('ten: ')
+#                m1=float(input('m1: '))
+#                m2=float(input('m2: '))
+#                tam=sv(masv,name,m1,m2)
+#                self.dssv=self.dssv+[tam]
+#                tt=input("Nhap t de tiep tuc: ")
+#                if tt=='t': continue
+#                break
+#      def dtb(self):
+#           for i in self.dssv:
+#                i.dtb()
+#      def xuat(self):
+#           for i in self.dssv:
+#                i.xuat()
+#      def xoa(self):
+#           name=input('ten sv can xoa: ')
+#           tam=[]
+#           for i in self.dssv:
+#                if i.name==name: continue
+#                tam=tam+[i]
+#           self.dssv=tam.copy()
+#      def m1avg(self):
+#           sum=0
+#           for i in self.dssv:
+#                sum=sum+i.m1
+#           print('tb m1:',sum/len(self.dssv))
+#      def m2avg(self):
+#           sum=0
+#           for i in self.dssv:
+#                sum=sum+i.m2
+#           print('tb m2:',sum/len(self.dssv))
+#      def xoatoanbo(self):
+#           self.dssv=[]
+#           print('da xoa toan bo ds')
+# qlsv=dssv()
+# qlsv.nhap()
+# qlsv.dtb()
+# qlsv.xuat()
+# qlsv.xoa()
+# qlsv.xuat()
+# qlsv.m1avg()
+# qlsv.m2avg()
+# qlsv.xoatoanbo()
+
+
+#CÁCH 2
+
+class SinhVien:
+  def __init__(self, MaSV, name, d1, d2):
+    self.MaSV = MaSV
+    self.HoTen = name
+    self.Diem1= d1
+    self.Diem2= d2
+    self.DiemTB = None
+    self.next = None
+
+  def InSinhVien(self):
+    print('Hello', self.MaSV,self.HoTen,self.Diem1,self.Diem2, self.DiemTB)
+
+  def TinhDiemTB(self):
+    if (self.Diem1 is not None) and (self.Diem2 is not None):
+      self.DiemTB= (self.Diem1+ self.Diem2)/2
+    else:
+        print('Chua co diem, nen chua tinh duoc trung binh')
+       
+  def CapNhatSV(self, hoten =None, d1=None, d2=None):
+    if hoten is not None:
+      self.HoTen = hoten
+    if d1 is not None:
+      self.Diem1= d1
+    if d2 is not None: 
+      self.Diem2= d2
+
+class DSSinhVien:
+    def __init__(self):
+      self.head = None
+      self.last = None
+      self.soLuong = 0
+   
+    def InDSSinhVien(self):
+     sv=self.head
+     while sv is not None:
+         sv.InSinhVien()
+         sv=sv.next
+
+    def  NhapDSSinhVien(self):  
+      print('số SV cần nhập')
+      n= int(input())
+      self.soLuong = n
+      for i in range(n):
+        print('Vui long nhap thong tin SV thu', i)
+        print('Mã SV')
+        maSV=input()
+        print('Ho ten')
+        name=input()
+        print('Diem 1')
+        d1=float(input())
+        print('Diem 2')
+        d2=float(input())
+        newSV= SinhVien(maSV,name,d1,d2)
+        newSV.InSinhVien()
+        if self.head is None:
+           self.head=newSV
+        else:
+            newSV.next=self.head
+            self.head=newSV
+    def TinhDiemTBSinhVien (self):
+      print("Danh sach cac sinh vien: ")
+      sv=self.head
+      while sv is not None:
+         sv.TinhDiemTB()
+         sv=sv.next
+        
+    def XoaSV(self):
+        name = input("Xoa ten sinh vien: ")
+        sv=self.head
+        while sv is not None:
+            if sv.HoTen == name:
+                if sv == self.head:
+                    self.head = sv.next
+                else:
+                    svPre=self.head
+                    while svPre.next != sv:
+                        svPre = svPre.next
+                    svPre.next = sv.next
+            sv=sv.next
+    
+    def TinhTBDiem(self):
+        TBDiem1 = 0
+        TBDiem2 = 0
+        n = 0
+        sv=self.head
+        while sv is not None:
+            TBDiem1 = TBDiem1 + sv.Diem1
+            TBDiem2 = TBDiem2 + sv.Diem2
+            sv=sv.next
+        
+        print("Trung binh diem 1: ", TBDiem1/self.soLuong)
+        print("Trung binh diem 2: ", TBDiem2/self.soLuong)
+    
+    def XoaToanBo(self):
+        while self.head is not None:
+            temp = self.head
+            self.head = self.head.next
+            temp = None
+
+l=DSSinhVien()
+l.NhapDSSinhVien()
+l.TinhDiemTBSinhVien()
+l.InDSSinhVien()
+l.XoaSV()
+l.TinhTBDiem()
+l.XoaToanBo()

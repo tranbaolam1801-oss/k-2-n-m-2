@@ -1,0 +1,13 @@
+﻿CREATE DATABASE PractineDB
+ON (
+	NAME = 'PractineDB_Data',
+	FILENAME = 'C:\Kỳ 2 Năm 2\QTCSDL_50K14.1\Bản thân\SQL\Bài TH 2\PractineDB_Data.mdf',
+	SIZE = 64MB,
+	MAXSIZE = UNLIMITED,
+	FILEGROWTH = 5MB)
+LOG ON (
+	NAME = 'PractineDB_Log',
+	FILENAME = 'C:\Kỳ 2 Năm 2\QTCSDL_50K14.1\Bản thân\SQL\Bài TH 2\PractineDB_Log.ldf',
+	SIZE = 5MB,
+	MAXSIZE = UNLIMITED,
+	FILEGROWTH = 32MB)

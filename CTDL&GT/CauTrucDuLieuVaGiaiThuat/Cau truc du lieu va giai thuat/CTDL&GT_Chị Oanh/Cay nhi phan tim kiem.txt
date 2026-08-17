@@ -1,0 +1,86 @@
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.left=None
+        self.right=None
+        
+    def CreateTree(self):
+        # n=int(input("Số nút muốn nhập:"))
+        # for i in range(1,n+1):
+        #     x=int(input("Nhãn của nút: "))
+        #     self.insert(x)
+        L=[37,10,18,29,50,3,1,6,5,12,20,35,13,32,41]
+        for i in range(len(L)):
+            self.insert(L[i])
+        return(self)
+
+    def NLR(self,root): #duyệt trước
+        if (root!=None):
+            print(root.data,end=' ')
+            self.NLR(root.left)
+            self.NLR(root.right)
+
+    def LNR(self,root): #duyệt giữa
+        if (root != None):
+                self.LNR(root.left)
+                print(root.data,end=' ')
+                self.LNR(root.right)
+
+    def LRN(self,root): #duyệt sau
+        if (root != None):
+            self.LRN(root.left)
+            self.LRN(root.right)
+            print(root.data,end=' ')
+
+    def insert(self, x):
+        if self.data:                          # nút đó có nhãn
+            if  x < self.data:
+                if self.left is None:          # trống
+                    self.left = Node(x)
+                else:                               # self.left khác None
+                    self.left.insert(x)
+            elif x > self.data:           # x >=self.data
+                if self.right is None:        # trống
+                    self.right = Node(x)
+                else:
+                    self.right.insert(x)
+        else:
+            self.data = x
+
+    def delete(self,x):
+        if self==None:
+            return self
+        if x<self.data:
+            if self.left:
+                self.left=self.left.delete(x)
+            return self
+        if x>self.data:
+            if self.right:
+                self.right=self.right.delete(x)
+            return self
+    # root.data==x
+        if self.right==None: # chỉ có con trái
+            return self.left
+        if self.left==None: # chỉ có con phải
+            return self.right
+    # root có 2 con, tìm con bé nhất của cây phải
+        min_larger_node=self.right
+        while min_larger_node.left:
+            min_larger_node=min_larger_node.left
+        self.data=min_larger_node.data
+        self.right=self.right.delete(min_larger_node.data)
+        return self
+
+root=Node(25)
+root.CreateTree()
+print("Duyet giua")
+root.LNR(root)
+print("\nDuyet truoc")
+root.NLR(root)
+print("\nDuyet sau")
+root.delete(37)
+print("duyet giua sau khi xoa nut 37")
+root.LNR(root)
+root.delete(10)
+print("\nduyet giua sau khi xoa nut 10")
+root.LNR(root)

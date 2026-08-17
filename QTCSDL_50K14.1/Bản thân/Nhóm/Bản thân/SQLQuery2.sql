@@ -1,0 +1,170 @@
+﻿CREATE TABLE TAIKHOAN
+(
+    USERNAME VARCHAR(50) PRIMARY KEY,
+    PASSWORD_HASH VARBINARY(64) NOT NULL,
+    MANV CHAR(6) NULL,
+    ROLE_NAME VARCHAR(50) NOT NULL,
+    IS_ACTIVE BIT DEFAULT 1,
+
+    CONSTRAINT FK_TAIKHOAN_NV 
+    FOREIGN KEY (MANV) REFERENCES NHANVIEN(MANV)
+)
+go
+--
+CREATE OR ALTER PROCEDURE usp_DANG_NHAP
+    @username NVARCHAR(50),
+    @password NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF LEN(@username) > 50 OR LEN(@password) > 50
+    BEGIN
+        RAISERROR(N'Dữ liệu vượt quá độ dài cho phép!', 16, 1);
+        RETURN;
+    END
+
+    BEGIN TRY
+        SELECT
+            TK.USERNAME AS username,
+            TK.ROLE_NAME AS role,
+            NV.TEN_NV AS full_name
+        FROM TAIKHOAN TK
+        LEFT JOIN NHANVIEN NV ON TK.MANV = NV.MANV
+        WHERE TK.USERNAME = @username
+          AND TK.PASSWORD_HASH = HASHBYTES('SHA2_256', @password)
+          AND TK.IS_ACTIVE = 1;
+    END TRY
+    BEGIN CATCH
+        -- Nên trả lỗi chuẩn thay vì PRINT để app bắt được lỗi rõ ràng
+        RAISERROR(N'Hệ thống hiện đang bận, vui lòng thử lại sau.', 16, 1);
+    END CATCH
+END
+go
+exec usp_DANG_NHAP 'admin', '123456'
+GO
+-- =============================
+-- 1) TÀI KHOẢN ĐĂNG NHẬP
+-- =============================
+-- Password plain: 123456
+IF NOT EXISTS (SELECT 1 FROM TAIKHOAN WHERE USERNAME = 'admin')
+BEGIN
+    INSERT INTO TAIKHOAN (USERNAME, PASSWORD_HASH, MANV, ROLE_NAME, IS_ACTIVE)
+    VALUES ('admin', HASHBYTES('SHA2_256', '123456'), 'NV0001', 'admin', 1);
+END
+
+IF NOT EXISTS (SELECT 1 FROM TAIKHOAN WHERE USERNAME = 'seller1')
+BEGIN
+    INSERT INTO TAIKHOAN (USERNAME, PASSWORD_HASH, MANV, ROLE_NAME, IS_ACTIVE)
+    VALUES ('seller1', HASHBYTES('SHA2_256', '123456'), 'NV0002', 'seller', 1);
+END
+GO
+
+
+-- =============================
+-- 2) DỮ LIỆU NỀN (nếu chưa có)
+-- =============================
+
+-- NHANVIEN (chỉnh lại cột tên nếu schema bạn khác: TEN_NV/TENNV)
+IF NOT EXISTS (SELECT 1 FROM NHANVIEN WHERE MANV = 'NV0001')
+BEGIN
+    INSERT INTO NHANVIEN (MANV, TEN_NV) VALUES ('NV0001', N'Quản trị viên');
+END
+
+IF NOT EXISTS (SELECT 1 FROM NHANVIEN WHERE MANV = 'NV0002')
+BEGIN
+    INSERT INTO NHANVIEN (MANV, TEN_NV) VALUES ('NV0002', N'Nhân viên bán hàng');
+END
+
+-- KHACHHANG
+IF NOT EXISTS (SELECT 1 FROM KHACHHANG WHERE MAKH = 'KH000001')
+BEGIN
+    INSERT INTO KHACHHANG (MAKH, TENKH, SDT, DIACHI)
+    VALUES ('KH000001', N'Nguyễn Văn A', '0911111111', N'Hà Nội');
+END
+
+-- NHACUNGCAP
+IF NOT EXISTS (SELECT 1 FROM NHACUNGCAP WHERE MA_NCC = 'NCC00001')
+BEGIN
+    INSERT INTO NHACUNGCAP (MA_NCC, TEN_NCC)
+    VALUES ('NCC00001', N'Nhà cung cấp A');
+END
+GO
+
+
+-- =============================
+-- 3) SẢN PHẨM CHI TIẾT + BẢNG GIÁ
+-- =============================
+IF NOT EXISTS (SELECT 1 FROM SANPHAM_CHITIET WHERE MASPCT = 'SPCT0001')
+BEGIN
+    INSERT INTO SANPHAM_CHITIET (MASPCT, SL_TONKHO)
+    VALUES ('SPCT0001', 100);
+END
+
+IF NOT EXISTS (SELECT 1 FROM SANPHAM_CHITIET WHERE MASPCT = 'SPCT0002')
+BEGIN
+    INSERT INTO SANPHAM_CHITIET (MASPCT, SL_TONKHO)
+    VALUES ('SPCT0002', 80);
+END
+
+-- BANGGIA (chỉnh tên cột nếu DB bạn khác)
+IF NOT EXISTS (
+    SELECT 1 FROM BANGGIA 
+    WHERE MASPCT = 'SPCT0001' AND NGAY_KET_THUC IS NULL
+)
+BEGIN
+    INSERT INTO BANGGIA (MASPCT, DONGIA_NHAP, DONGIA_BAN, NGAY_BAT_DAU, NGAY_KET_THUC)
+    VALUES ('SPCT0001', 120000, 180000, GETDATE(), NULL);
+END
+
+IF NOT EXISTS (
+    SELECT 1 FROM BANGGIA 
+    WHERE MASPCT = 'SPCT0002' AND NGAY_KET_THUC IS NULL
+)
+BEGIN
+    INSERT INTO BANGGIA (MASPCT, DONGIA_NHAP, DONGIA_BAN, NGAY_BAT_DAU, NGAY_KET_THUC)
+    VALUES ('SPCT0002', 150000, 230000, GETDATE(), NULL);
+END
+GO
+
+
+-- =============================
+-- 4) TẠO DỮ LIỆU GIAO DỊCH BẰNG STORED PROCEDURE
+-- =============================
+
+-- Hóa đơn nhập + chi tiết nhập
+EXEC usp_TAO_HOADON_NHAP @MAHDN='HDN0000001', @MA_NCC='NCC00001', @MANV='NV0001';
+EXEC usp_THEM_CTHDN      @MAHDN='HDN0000001', @MASPCT='SPCT0001', @SOLUONG=20;
+
+-- Hóa đơn bán + chi tiết bán + thanh toán + tích điểm
+EXEC usp_TAO_HOADON_BAN        @MAHDB='HDB0000001', @MAKH='KH000001', @MANV='NV0002', @CHIETKHAU=0;
+EXEC usp_THEM_CTHDB            @MAHDB='HDB0000001', @MASPCT='SPCT0001', @SOLUONG=2;
+EXEC usp_THANH_TOAN_HOADON_BAN @MAHDB='HDB0000001', @TIENKHACHDUA=500000;
+EXEC usp_TICH_DIEM             @ID='DTL0000001', @MAKH='KH000001', @MAHDB='HDB0000001';
+GO
+
+---
+CREATE OR ALTER PROCEDURE usp_SearchNhanVien
+    @TenNV NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @sql NVARCHAR(MAX);
+    DECLARE @TenSearch NVARCHAR(100);
+
+    SET @TenSearch = N'%' + @TenNV + N'%';
+
+    SET @sql = N'
+        SELECT MANV, TEN_NV, SDT_NV
+        FROM NHANVIEN
+        WHERE TEN_NV LIKE @Ten
+    ';
+
+    EXEC sp_executesql 
+        @sql,
+        N'@Ten NVARCHAR(100)',
+        @Ten = @TenSearch;
+END;
+GO
+usp_SearchNhanVien N'Lâm'

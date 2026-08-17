@@ -1,0 +1,12 @@
+Chương 4: Tree
+Chương 5&6: Sort and Search: code bằng python và đánh giá đc độ phức tạp
+
+- InterChange Sort: đổi chỗ các cặp nghịch đảo theo từ đầu-->cuối #O(n^2)
+- Selection Sort: đổi chỗ vị trí index MIN với i theo từ đầu-->cuối #O(n^2)
+- Insertion Sort: đổi chỗ mỗi vị trí thêm 1 đơn vị nếu phần tử thứ i < thứ pos theo từ đầu-->cuối #O(n^2)
+- Bubble Sort: đổi chỗ các cặp nghịch liền kề nhau theo từ cuối-->đầu trong n lược #O(n^2)
+- Quick_Sort: Chia mảng thành nhiều mảng con nếu mảng con chưa được sắp xếp với 2 con trỏ #O(log2(n))
+- Merge_Sort: Chia mảng thành nhiều mảng con đến khi mảng con có tối đa 2 phần tử, sắp xếp mảng con thông qua 1 mảng phụ rồi nối chung lại các vị trí tương ứng của mảng cha #O(log2(n))
+
+- Linear Search: duyệt từ đầu-->cuối xuất ra index của x #O(n^2)
+- Binary Search: Sort mảng được cho, tìm vị trí của x với mỗi lần chia 2 mảng cha #O(log2(n))

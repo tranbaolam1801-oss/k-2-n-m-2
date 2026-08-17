@@ -1,0 +1,181 @@
+#----------------6 THUẬT TOÁN SẮP XẾP---------------------
+#  1.INSERTION SORT <sắp xếp thêm dần>
+# def insertion_Sort(arr): #CHÈN
+#     for i in range(1, len(arr)):
+#         key = arr[i]
+#         j = i-1
+#         while j >= 0 and key < arr[j] : 
+#                 arr[j + 1] = arr[j] 
+#                 j -= 1
+#         arr[j + 1] = key 
+
+# arr = [39, 10, 15, 7, 9]
+# insertion_Sort(arr)
+# print(arr)
+
+# ===========================
+# 2.QUICK SORT <sắp xếp nhanh>
+# def quicksort(array, start, end):
+#     quicksort = array[start]
+#     low = start + 1
+#     high = end
+#     while True:
+#         while low <= high and array[high] >= quicksort:
+#             high = high - 1
+#         while low <= high and array[low] <= quicksort:
+#             low = low + 1
+#         if low <= high:
+#             array[low], array[high] = array[high], array[low]       
+#         else:
+#             break
+#     array[start], array[high] = array[high], array[start]
+#     return high
+# def quick_sort(array, start, end):
+#     if start >= end:
+#         return
+#     p = quicksort(array, start, end)
+#     quick_sort(array, start, p-1)
+#     quick_sort(array, p+1, end)
+# array = [5,1,3,9,8,2,7]
+# quick_sort(array, 0, len(array) - 1)
+# print(array)
+
+# ===========================
+# 3. BUBBLE SORT <sắp xếp nổi bọt>
+# def bubble_sort(arr):
+#     n=len(arr)
+#     k = False
+#     for i in range(n-1):
+#         for j in range(n-i-1):
+#             if arr[j] >arr[j+1]:
+#                 k = True
+#                 arr[j],arr[j+1]=arr[j+1],arr[j]
+#             if not k:
+#                 return
+# arr = [64,35,21,12]
+# bubble_sort(arr)
+# print(arr)
+
+#CÁCH 2
+# def bubble_sort(arr): 
+#     for i in range(len(arr)-1): 
+#         for j in range(len(arr) - 1,i,-1):
+#             if arr[j] < arr[j - 1]:
+#                 arr[j], arr[j - 1] = arr[j - 1], arr[j]
+# arr= [5, 2, 1, 8, 4] 
+# bubble_sort(arr)
+# print(arr,end=" ")
+
+# ===========================
+# 4. SELECTION SORT <sắp xếp lựa chọn>
+# def selectionSort(array, n):
+#     i = 0
+#     while i<n-1:
+#         A =array[i:]
+#         j = array.index(min(A))
+#         if i != j:
+#             array[i], array[j] = array[j], array[i]
+#         i = i + 1
+# array=[39, 10, 15, 7, 9]
+# selectionSort(array,len(array))
+# print(array)
+
+# ===========================
+# 5.INTERCHANGE SORT <đổi chỗ trực tiếp>
+# def interchangesort (arr):
+#     for i in range(0,len(arr)-1):
+#         for j in range(i+1,len(arr)):
+#             if arr[i]>arr[j]:
+#                 temp=arr[i]
+#                 arr[i]=arr[j]
+#                 arr[j]=temp
+# arr=[54,9,12,8,10,18,36,1]
+# interchangesort(arr)
+# print(arr)
+
+# ===========================
+# 6.MERGE SORT <sắp xếp trộn>
+# def Mergesort(A):
+#     if len(A)>1:
+#         mid=len(A)//2
+#         Left=A[:mid]
+#         Right=A[mid:]
+#         Mergesort(Left)
+#         Mergesort(Right)
+#         i=j=k=0
+#         while i<len(Left) and j<len(Right):
+#             if Left[i]<Right[j]:
+#                 A[k]=Left[i]
+#                 i+=1
+#                 k+=1
+#             else:
+#                 A[k]=Right[j]
+#                 j+=1
+#                 k+=1
+#         while i<len(Left):
+#             A[k]=Left[i]
+#             i+=1
+#             k+=1
+#         while j<len(Right):
+#             A[k]=Right[j]
+#             j+=1
+#             k+=1
+#     else:
+#         return A 
+# A=[54,9,12,8,10,18,36,1]
+# Mergesort(A)
+# print(A)
+
+
+#-----------------------ĐỆ QUY--------------------
+#GIAI THUA
+# def GT(n):
+#         if n==0:
+#                 return 1
+#         else: 
+#                 return n*GT(n-1)
+# n = int(input("n = "))
+# print(GT(n))
+
+#FIBONACCI
+# def F(n):
+#     if n==1 or n==2:
+#         return 1
+#     else:
+#         return F(n-1)+F(n-2)
+# m=int(input())
+# for i in range(1,m+1):
+#     print(F(i),end=" ")
+
+# LAI KEP
+# def tienlai(p,n,r):
+#      if n==1: 
+#         return p*(1+r)
+#      else:
+#         return tienlai(p*(1+r),n-1,r)
+# p = int(input("Tien goc: P = "))
+# n = int(input("So nam: n = "))
+# r = float(input("Lai suat: r = "))
+# print(tienlai(p,n,r))
+
+#----------------------------------------------------------------------
+#câu 4a
+# class laptop:
+#         def __init__(self,MS, hang, namsx, ram, cpu, diacung, gia, sl):
+#                 self.id=MS
+#                 self.hang=hang
+#                 self.namsx=namsx
+#                 self.ram=ram
+#                 self.cpu=cpu
+#                 self.diacung=diacung
+#                 self.gianhap=gia
+#                 self.soluong=sl
+#                 self.next=None
+# class DSlaptop:
+#         def __init__(self):
+#                 self.head=None
+#                 self.last=None
+
+#----------------------------------------------------------------------
+
+

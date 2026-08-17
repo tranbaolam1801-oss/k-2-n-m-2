@@ -1,0 +1,113 @@
+
+#2. Giaipt bac nhat
+# a=int(input("a="))
+# b=int(input("b="))
+# if a==0:
+#     if b==0:
+#         print("Phuong trinh co vo so nghiem")
+#     else:
+#         print("Phuong trinh vo nghiem")
+# else:
+#     print("Phuong trinh co nghiem x=",(-b/a))
+
+#3. Giaipt bac hai
+# import math
+# a=int(input("a="))
+# b=int(input("b="))
+# c=int(input("c="))
+# d=b*b-4*a*c
+# if d<0:
+#     print("Phuong trinh vo nghiem")
+# elif d==0:
+#     print("Phuong trinh co nghiem kep x1,x2=",(-b/2*a))
+# else:
+#     print("Phuong trinh co hai nghiem:")
+#     print("x1=",(-b+math.sqrt(d)/(2*a)))
+#     print("x2=",(-b-math.sqrt(d)/(2*a)))
+
+#4. In ra số nguyên tố từ 1 tới n
+
+# n=int(input("n="))
+# def kiemtrasonguyento(n):
+#     t=1 #t là biến đánh dấu, nếu t=0 thì sai, t=1 là số nguyên tố
+#     for i in range(2,(n//2)+1): #vì số nguyên số loại đi 1 và chính nó
+#         if n%i==0:
+#             t=0
+#             break
+#     if t==0: return False
+#     else: return True                 
+# for t in range (2,n+1):
+#     if kiemtrasonguyento(t)==True:
+#         print(t)
+
+#5. In ra số hoàn hảo từ 1 tới n
+n=int(input("n="))
+
+def kiemtrasohoanhao(n):
+    t=0
+    for i in range(1,(n//2)+1):
+        if n%i==0:
+            t=t+i
+    if t==n: print(n)
+
+for i in range(1,n+1):
+    kiemtrasohoanhao(i)
+
+#6. Phần tử lớn nhất của một dãy gồm n số nguyên
+# print("Nhap n so nguyen: ")
+# t=input()
+# A=t.split()
+# for i in range(len(A)):
+#     A[i]=int(A[i])
+# max=A[0]
+# for i in range(len(A)):
+#     if A[i]>max: max=A[i]
+# print("so lon nhat la:",max)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#7. Tính giai thừa
+# def Nhap():
+#     print("Nhap mot so nguyen duong n= ",end="")
+#     n=int(input())
+#     return n
+# def giaithua(n):
+#     X=1
+#     if (n==0 or n==1):
+#         return X
+#     else:
+#         for i in range(2, n + 1):
+#             X=X*i              
+#         return X
+# def inkq(n,X):
+#     print(n,"!"," = ",X,sep="")
+# n=Nhap()
+# X=giaithua(n)
+# inkq(n,X)
+
+#8.Cộng hai phân số
+# a=int(input("Nhap tu so cua phan so thu 1: "))
+# b=int(input("Nhap mau so cua phan so thu 1: "))
+# c=int(input("Nhap tu so cua phan so thu 2: "))
+# d=int(input("Nhap mau so cua phan so thu 2: "))
+# if b!=0 and d!=0:
+#     e=b*d
+#     f=a*d+c*b
+#     if f%e==0: print("Ket qua la :",round(f/e))
+#     else:
+#         for i in range(f,-1,-1):
+#             if f%i==0 and e%i==0:
+#                 t=i
+#                 break
+#         print("Ket qua la : "+str(round(f/i))+"/"+str(round(e/i)))

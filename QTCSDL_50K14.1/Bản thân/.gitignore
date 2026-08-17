@@ -1,0 +1,6 @@
+*.mdf
+*.ldf
+node_modules/
+.vs/
+bin/
+obj/

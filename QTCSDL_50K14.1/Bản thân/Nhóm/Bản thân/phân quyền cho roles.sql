@@ -1,0 +1,93 @@
+﻿--1. Admin_Role – Toàn quyền hệ thống
+GRANT SELECT, INSERT, UPDATE, DELETE 
+ON SCHEMA::dbo 
+TO Admin_Role
+GRANT EXECUTE TO Admin_Role
+-- 2. Kho_Role – Nhân viên kho
+-- ===================================================
+-- Quyền thao tác (chỉ trên dữ liệu kho)
+GRANT SELECT ON SANPHAM TO Kho_Role
+GRANT SELECT, UPDATE ON SANPHAM_CHITIET TO Kho_Role
+GRANT SELECT, INSERT, UPDATE ON HDNHAP TO Kho_Role
+GRANT SELECT, INSERT, UPDATE ON CHITIET_HDNHAP TO Kho_Role
+
+-- Quyền đọc phục vụ nghiệp vụ kho
+GRANT SELECT ON NHACUNGCAP TO Kho_Role
+GRANT SELECT ON DANHMUC_MAU TO Kho_Role
+GRANT SELECT ON DANHMUC_SIZE TO Kho_Role
+
+-- Chặn nghiệp vụ bán hàng & khách hàng
+DENY SELECT, INSERT, UPDATE, DELETE ON HDBAN TO Kho_Role
+DENY SELECT, INSERT, UPDATE, DELETE ON CHITIET_HDBAN TO Kho_Role
+DENY SELECT, INSERT, UPDATE, DELETE ON KHACHHANG TO Kho_Role
+GO
+
+-- ===================================================
+-- 3. BanHang_Role – Nhân viên bán hàng
+-- ===================================================
+-- Quyền đọc dữ liệu để hiển thị
+GRANT SELECT ON HDBAN TO BanHang_Role
+GRANT SELECT ON CHITIET_HDBAN TO BanHang_Role
+GRANT SELECT ON SANPHAM TO BanHang_Role
+GRANT SELECT ON SANPHAM_CHITIET TO BanHang_Role
+GRANT SELECT ON DANHMUC_MAU TO BanHang_Role
+GRANT SELECT ON DANHMUC_SIZE TO BanHang_Role
+GRANT SELECT ON BANGGIA TO BanHang_Role
+GRANT SELECT ON KHACHHANG TO BanHang_Role
+
+-- Cho phép thao tác bán hàng qua Stored Procedure
+GRANT EXECUTE ON usp_THEM_KHACHHANG TO BanHang_Role
+GRANT EXECUTE ON usp_TAO_HOADON_BAN TO BanHang_Role
+GRANT EXECUTE ON usp_THEM_CTHDB TO BanHang_Role
+
+-- CHẶN toàn bộ DML trực tiếp trên bảng
+DENY INSERT, UPDATE, DELETE ON HDBAN TO BanHang_Role
+DENY INSERT, UPDATE, DELETE ON CHITIET_HDBAN TO BanHang_Role
+DENY INSERT, UPDATE, DELETE ON KHACHHANG TO BanHang_Role
+
+-- Chặn nghiệp vụ nhập hàng
+DENY SELECT, INSERT, UPDATE, DELETE ON HDNHAP TO BanHang_Role
+DENY SELECT, INSERT, UPDATE, DELETE ON CHITIET_HDNHAP TO BanHang_Role
+GO
+
+-- ===================================================
+-- 4. Hạn chế dữ liệu nhạy cảm
+-- ===================================================
+DENY SELECT, INSERT, UPDATE, DELETE ON NHANVIEN TO Kho_Role, BanHang_Role
+DENY SELECT, INSERT, UPDATE, DELETE ON THANHTOAN TO Kho_Role, BanHang_Role
+GO
+
+--bổ sung phân quyền
+GRANT EXECUTE ON dbo.usp_LAY_DANH_SACH_NHACUNGCAP TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_LAY_DANH_SACH_NHACUNGCAP TO Admin_Role;
+
+GRANT EXECUTE ON dbo.usp_SINH_MA_NHACUNGCAP TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_LOAI_SANPHAM TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_SANPHAM TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_MAU TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_SIZE TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_SANPHAM_CHITIET TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_BANGGIA TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_NHANVIEN TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_KHACHHANG TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_HOADON_BAN TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_DIEMTICHLUY TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_HOADON_NHAP TO Admin_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_THANHTOAN TO Admin_Role;
+GO
+--bán hàng
+GRANT EXECUTE ON dbo.usp_SINH_MA_HOADON_BAN TO BanHang_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_KHACHHANG TO BanHang_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_DIEMTICHLUY TO BanHang_Role;
+GO
+--nhập hàng
+GRANT EXECUTE ON dbo.usp_SINH_MA_HOADON_NHAP TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_THANHTOAN TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_NHACUNGCAP TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_LOAI_SANPHAM TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_SANPHAM TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_MAU TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_SIZE TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_SANPHAM_CHITIET TO Kho_Role;
+GRANT EXECUTE ON dbo.usp_SINH_MA_BANGGIA TO Kho_Role;
+GO

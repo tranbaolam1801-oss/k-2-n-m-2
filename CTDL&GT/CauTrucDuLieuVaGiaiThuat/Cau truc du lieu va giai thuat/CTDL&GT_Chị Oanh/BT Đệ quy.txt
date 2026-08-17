@@ -1,0 +1,123 @@
+
+# # Bài 1: TongDeQuy: Viết chương trình tính tổng bằng đệ quy S=1+2+3…+n
+def tong(n):
+    if n==1:
+        return n
+    else:
+        return n+tong(n-1)
+n=int(input("n="))    
+print("Tong tu 1 den",n," = ",tong(n))
+ 
+# # Bài 2: TongKoDeQuy: Viết chương trình tính tổng S=1+2+3…+n ko đệ quy
+# n=int(input("n="))
+# tong=0
+# for i in range(1,n+1):
+#     tong+=i
+# print("Tong tu 1 den",n,"=",tong)
+ 
+# # Bài 3: TichDeQuy: Viết chương trình tính tích P=1*2*3…*n bằng đệ quy
+# def tich(n):
+#     if n==1:
+#         return n
+#     else:
+#         return n*(tich(n-1))
+ 
+# n=int(input("n="))
+# print("Tich tu 1 den",n,"=",tich(n))
+ 
+# # Bài 4: TichKoDeQuy: Viết chương trình tính tích P=1*2*3…*n ko đệ quy.
+# n=int(input("n="))
+# tich=1
+# for i in range(1,n+1):
+#     tich*=i
+# print("Tich tu 1 den",n,"=",tich)
+ 
+# # Bài 5: SoNguyenToDeQuy: In các số nguyên tố bé hơn n bằng đệ quy.
+# def kiemtra(n):
+#     a=1
+#     if n<2:
+#         return 0
+#     elif n==2:
+#         return 1
+#     else:
+#         for i in range(2,int(n/2)+1):
+#             if n%i==0:
+#                 a=0
+#     return a
+ 
+# def inSNT(n,b):
+#     if b==n:
+#         return
+#     if kiemtra(b)==1:
+#         print(b,end=" ")
+#     inSNT(n,b+1)
+   
+# n=int(input("n="))
+# b=1
+# inSNT(n,b)
+ 
+# # Bài 6: SoNguyenToKoDeQuy: In các số nguyên tố bé hơn n không đệ quy.
+# def kiemtra(n):
+#     a=1
+#     if n<2:
+#         return 0
+#     elif n==2:
+#         return 1
+#     else:
+#         for i in range(2,int(n/2)+1):
+#             if n%i==0:
+#                 a=0
+#     return a
+ 
+# n=int(input("n="))
+# for i in range(1,n):
+#     if kiemtra(i)==1:
+#         print(i,end=" ")
+ 
+# # Bài 7: FiboDeQuy: Viết chương trình tính dãy Fibonaci ko đệ quy
+# n=int(input("n="))
+# a=1
+# b=1
+# c=0
+# print(1,1,end=" ")
+# while True:
+#     c=a+b
+#     a=b
+#     b=c
+#     if b>=n:
+#         break
+#     print(c,end=" ")
+ 
+# # Bài 8: FiboKoDeQuy: Viết chương trình in xâu đảo ngược không đệ quy
+# # Lưu ý thử với bài 1.8 với n= 5000, n= 100.000
+# n=input("")
+# print(n[::-1])
+ 
+# # Bài 9: ThapHaNoiDeQuy: Cài đặt thuật toán tháp Hà nội có đệ quy (n=30)
+# def chuyen(n,A,B,C):
+#     if n==1:
+#         print(A,"---->",C,sep="")
+#     else:
+#         chuyen(n-1,A,C,B)
+#         print(A,"---->",C,sep="")
+#         chuyen(n-1,B,A,C)
+       
+# n=int(input("n="))
+# a="A"
+# b="B"
+# c="C"
+# chuyen(n,a,b,c)
+
+# Liệt kê các chuỗi nhị phân có độ dài k
+k=int(input())
+x=[]
+def find(x,i):
+    for j in range(2):
+        x[i]=j
+        if (i==k-1):
+            print(x)
+        else:
+            find (x,i+1)
+for i in range(k):
+    x.append(0)
+find(x,0)

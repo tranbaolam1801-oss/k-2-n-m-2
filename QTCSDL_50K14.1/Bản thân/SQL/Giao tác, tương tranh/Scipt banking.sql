@@ -1,0 +1,102 @@
+﻿CREATE DATABASE BANKING;
+GO
+USE BANKING;
+GO
+CREATE TABLE BANK 
+(
+    B_Id CHAR(5) PRIMARY KEY,
+    B_Name NVARCHAR(100),
+    B_Ad NVARCHAR(200)
+)
+GO
+CREATE TABLE BRANCH 
+(
+    BR_Id CHAR(5) PRIMARY KEY,
+    BR_Name NVARCHAR(100),
+    BR_Ad NVARCHAR(200),
+    B_Id CHAR(5),
+    FOREIGN KEY (B_Id) REFERENCES BANK(B_Id)
+)
+GO
+CREATE TABLE CUSTOMER 
+(
+    Cust_Id CHAR(6) PRIMARY KEY,
+    Cust_Name NVARCHAR(100),
+    Cust_Phone VARCHAR(15),
+    Cust_Ad NVARCHAR(200),
+    BR_Id CHAR(5),
+    FOREIGN KEY (BR_Id) REFERENCES BRANCH(BR_Id)
+)
+GO
+CREATE TABLE ACCOUNT 
+(
+    AC_No CHAR(10) PRIMARY KEY,
+    AC_Balance MONEY,
+    AC_Type NVARCHAR(50),
+    Cust_Id CHAR(6),
+    FOREIGN KEY (Cust_Id) REFERENCES CUSTOMER(Cust_Id)
+)
+GO
+CREATE TABLE TRANSACTIONS
+(
+    T_Id CHAR(10) PRIMARY KEY,         
+    T_Date DATE,
+    T_Time TIME,
+    T_Amount MONEY,
+    T_Type BIT,
+    AC_No CHAR(10),
+    FOREIGN KEY (ac_no) REFERENCES ACCOUNT(AC_No)
+)
+GO
+INSERT INTO BANK 
+VALUES
+    ('B001', N'Vietcombank', N'Việt Nam'),
+    ('B002', N'BIDV', N'Việt Nam')
+GO
+INSERT INTO BRANCH 
+VALUES
+    ('VT001', N'CN Đà Nẵng', N'Đà Nẵng', 'B001'),
+    ('VT002', N'CN Hà Nội', N'Hà Nội', 'B001'),
+    ('VT003', N'CN HCM', N'HCM', 'B001'),
+    ('VB001', N'CN Quảng Nam', N'Quảng Nam', 'B002'),
+    ('VB002', N'CN Huế', N'Huế', 'B002')
+GO
+INSERT INTO CUSTOMER 
+VALUES
+    ('000001', N'Nguyễn Văn An', '0901111111', N'Đà Nẵng', 'VT001'),
+    ('000002', N'Trần Thị Bình', '0902222222', N'Hà Nội', 'VT002'),
+    ('000003', N'Lê Minh Cường', '0903333333', N'HCM', 'VT003'),
+    ('000004', N'Phạm Thu Dung', '0904444444', N'Quảng Nam', 'VB001'),
+    ('000005', N'Hoàng Văn Em', '0905555555', N'Huế', 'VB002'),
+    ('000006', N'Đặng Hải Long', '0906666666', N'Đà Nẵng', 'VT001'),
+    ('000007', N'Bùi Gia Huy', '0907777777', N'Hà Nội', 'VT002'),
+    ('000008', N'Nguyễn Quang Minh', '0908888888', N'HCM', 'VT003'),
+    ('000009', N'Võ Thanh Tùng', '0909999999', N'Quảng Nam', 'VB001'),
+    ('000010', N'Lý Hoàng Nam', '0910000000', N'Huế', 'VB002')
+GO
+INSERT INTO ACCOUNT 
+VALUES
+    ('1000000001', 50000000, N'Saving', '000001'),
+    ('1000000002', 20000000, N'Checking', '000001'),
+    ('1000000003', 15000000, N'Saving', '000002'),
+    ('1000000004', 30000000, N'Checking', '000003'),
+    ('1000000005', 45000000, N'Saving', '000004'),
+    ('1000000006', 12000000, N'Checking', '000005'),
+    ('1000000007', 8000000, N'Saving', '000006'),
+    ('1000000008', 67000000, N'Saving', '000007'),
+    ('1000000009', 91000000, N'Checking', '000008'),
+    ('1000000010', 25000000, N'Saving', '000009'),
+    ('1000000011', 33000000, N'Checking', '000010')
+GO
+INSERT INTO transactions 
+VALUES
+    ('T000000001', '2026-04-01', '09:00:00', 5000000, 1, '1000000001'),
+    ('T000000002', '2026-04-01', '10:15:00', 2000000, 0, '1000000002'),
+    ('T000000003', '2026-04-02', '08:30:00', 3000000, 1, '1000000003'),
+    ('T000000004', '2026-04-02', '11:45:00', 1000000, 0, '1000000004'),
+    ('T000000005', '2026-04-03', '09:20:00', 7000000, 1, '1000000005'),
+    ('T000000006', '2026-04-03', '14:10:00', 2000000, 0, '1000000006'),
+    ('T000000007', '2026-04-04', '07:50:00', 1000000, 1, '1000000007'),
+    ('T000000008', '2026-04-04', '16:00:00', 4000000, 1, '1000000008'),
+    ('T000000009', '2026-04-05', '10:05:00', 5000000, 0, '1000000009'),
+    ('T000000010', '2026-04-05', '13:25:00', 2000000, 1, '1000000010')

@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="ERD_NHAPHANG">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="sp" value="SANPHAM" style="shape=rectangle;fillColor=#a9d18e;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="nv" value="NHANVIEN" style="shape=rectangle;fillColor=#ea9999;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="800" y="320" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="ncc" value="NHACUNGCAP" style="shape=rectangle;fillColor=#d5a6bd;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="500" y="550" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="nh" value="NHAPHANG" style="shape=rhombus;fillColor=#ffd966;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="500" y="310" width="120" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r1" value="(1, n)" style="endArrow=none;html=1;rounded=0;labelBackgroundColor=none;" edge="1" parent="1" source="sp" target="nh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="(n - n)" style="endArrow=none;html=1;rounded=0;labelBackgroundColor=none;" edge="1" parent="1" source="nh" target="nv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="(1, n)" style="endArrow=none;html=1;rounded=0;labelBackgroundColor=none;" edge="1" parent="1" source="nh" target="ncc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="spa1" value="&lt;u&gt;&lt;b&gt;MASP&lt;/b&gt;&lt;/u&gt;" style="ellipse;fillColor=#a9d18e;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="150" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="spa2" value="TENSP" style="ellipse;fillColor=#a9d18e;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="220" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="spa3" value="DVT" style="ellipse;fillColor=#a9d18e;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="290" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="spa4" value="MALOAISP" style="ellipse;fillColor=#a9d18e;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="360" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="spa5" value="TENLOAISP" style="ellipse;fillColor=#a9d18e;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="430" width="90" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="spe1" style="endArrow=none;html=1;" edge="1" parent="1" source="spa1" target="sp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="spe2" style="endArrow=none;html=1;" edge="1" parent="1" source="spa2" target="sp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="spe3" style="endArrow=none;html=1;" edge="1" parent="1" source="spa3" target="sp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="spe4" style="endArrow=none;html=1;" edge="1" parent="1" source="spa4" target="sp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="spe5" style="endArrow=none;html=1;" edge="1" parent="1" source="spa5" target="sp"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="nva1" value="&lt;u&gt;&lt;b&gt;MANV&lt;/b&gt;&lt;/u&gt;" style="ellipse;fillColor=#ea9999;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="980" y="150" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nva2" value="TEN_NV" style="ellipse;fillColor=#ea9999;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="980" y="220" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nva3" value="CALAM" style="ellipse;fillColor=#ea9999;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="980" y="290" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nva4" value="SDT_NV" style="ellipse;fillColor=#ea9999;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="980" y="360" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nva5" value="DIACHINV" style="ellipse;fillColor=#ea9999;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="980" y="430" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nva6" value="STK" style="ellipse;fillColor=#ea9999;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="980" y="500" width="90" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="nve1" style="endArrow=none;html=1;" edge="1" parent="1" source="nva1" target="nv"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nve2" style="endArrow=none;html=1;" edge="1" parent="1" source="nva2" target="nv"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nve3" style="endArrow=none;html=1;" edge="1" parent="1" source="nva3" target="nv"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nve4" style="endArrow=none;html=1;" edge="1" parent="1" source="nva4" target="nv"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nve5" style="endArrow=none;html=1;" edge="1" parent="1" source="nva5" target="nv"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nve6" style="endArrow=none;html=1;" edge="1" parent="1" source="nva6" target="nv"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="ncca1" value="&lt;u&gt;&lt;b&gt;MA_NCC&lt;/b&gt;&lt;/u&gt;" style="ellipse;fillColor=#d5a6bd;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="300" y="670" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="ncca2" value="TENNCC" style="ellipse;fillColor=#d5a6bd;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="400" y="670" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="ncca3" value="DIACHI_NCC" style="ellipse;fillColor=#d5a6bd;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="500" y="670" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="ncca4" value="SDT_NCC" style="ellipse;fillColor=#d5a6bd;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="610" y="670" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="ncca5" value="STK_NCC" style="ellipse;fillColor=#d5a6bd;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="710" y="670" width="90" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="ncce1" style="endArrow=none;html=1;" edge="1" parent="1" source="ncca1" target="ncc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ncce2" style="endArrow=none;html=1;" edge="1" parent="1" source="ncca2" target="ncc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ncce3" style="endArrow=none;html=1;" edge="1" parent="1" source="ncca3" target="ncc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ncce4" style="endArrow=none;html=1;" edge="1" parent="1" source="ncca4" target="ncc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ncce5" style="endArrow=none;html=1;" edge="1" parent="1" source="ncca5" target="ncc"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="nha1" value="MAHDN" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="230" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha2" value="NGAYGIO_NK" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="220" y="160" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha3" value="DONGIANHAP" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="250" y="90" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha4" value="SOLUONG" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="340" y="40" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha5" value="THANHTIEN" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="440" y="20" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha6" value="CHIETKHAU_PT" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="550" y="20" width="110" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha7" value="TIEN_CHIETKHAU" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="670" y="50" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha8" value="TONGTIEN" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="740" y="110" width="90" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha9" value="CONGNOCU" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="780" y="170" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="nha10" value="TONGCONGNO" style="ellipse;fillColor=#ffe699;strokeColor=#333333;html=1;" vertex="1" parent="1"><mxGeometry x="790" y="230" width="110" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="nhe1" style="endArrow=none;html=1;" edge="1" parent="1" source="nha1" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe2" style="endArrow=none;html=1;" edge="1" parent="1" source="nha2" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe3" style="endArrow=none;html=1;" edge="1" parent="1" source="nha3" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe4" style="endArrow=none;html=1;" edge="1" parent="1" source="nha4" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe5" style="endArrow=none;html=1;" edge="1" parent="1" source="nha5" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe6" style="endArrow=none;html=1;" edge="1" parent="1" source="nha6" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe7" style="endArrow=none;html=1;" edge="1" parent="1" source="nha7" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe8" style="endArrow=none;html=1;" edge="1" parent="1" source="nha8" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe9" style="endArrow=none;html=1;" edge="1" parent="1" source="nha9" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="nhe10" style="endArrow=none;html=1;" edge="1" parent="1" source="nha10" target="nh"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

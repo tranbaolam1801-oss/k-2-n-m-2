@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Career Path">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Sinh viên -->
+        <mxCell id="sv" value="Sinh viên" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- FE -->
+        <mxCell id="fe" value="Fresher FE" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="150" y="100" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- BE -->
+        <mxCell id="be" value="Fresher BE" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="100" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- FS -->
+        <mxCell id="fs" value="Fresher FS" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Junior -->
+        <mxCell id="junior" value="Junior FS" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="260" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Middle -->
+        <mxCell id="middle" value="Middle FS" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="340" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Senior -->
+        <mxCell id="senior" value="Senior FS" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="420" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Left -->
+        <mxCell id="tl" value="Team Leader" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="520" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pm" value="PM" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="600" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="manager" value="Manager" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="680" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Middle -->
+        <mxCell id="techlead" value="Technical Lead" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="520" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="arch" value="Software Architect" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="600" width="120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Right -->
+        <mxCell id="qa" value="QA" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="520" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ba" value="BA" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="600" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="brse" value="BrSE" style="rounded=1;fillColor=#f5d7b2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="520" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,45 @@
+/BẬC CỦA NODE: SỐ CON/
+
+- Đỉnh trong: có con
+- Đỉnh ngoài: không con (lá)
+- Mức của đỉnh: là gốc có mức là 0. Nếu cha có mức là i thì con có mức là i+1
+- Chiều cao của cây: là mức cao nhất của các đỉnh trong cây
+
+/ĐƯỜNG ĐI/
+
+m-phân là bậc nhất của đỉnh
+
+/DUYỆT CÂY/
+
+- Thứ tự trước: cha, các con từ trái sang phải
+- Thứ tự giữa: con cả, cha, các con khác
+- Thứ tự sau: các con từ trái sang phải, cha
+
+/VÍ DỤ BÀI TẬP/
+ 
+def duyet_GIUA (a):   
+if a là lá:
+   print(a)
+else
+   Duyet_GIUA (con bên trái nhất của a)
+   print(a)
+   for (mỗi một con c của a, trừ con bên trái nhất, từ trái sang phải):
+       Duyet_GIUA (c)
+
+
+def duyet_TRUOC (a):
+if a là lá:
+   print(a)
+else
+   print(a)
+   for (mỗi một con b của a, từ trái sang phải):
+       Duyet_TRUOC (b)
+
+
+def duyet_SAU (a):
+if a là lá:
+   print(a)
+else
+   for (mỗi một con b của a, từ trái sang phải):
+       Duyet_TRUOC (b)
+       print(a)

@@ -1,0 +1,57 @@
+#--------TÌM KIẾM TUẦN TỰ (TUYẾN TÍNH)----------
+# def Linearsearch(A,n,x):
+#     i=0
+#     while i<n and A[i]!=x:
+#         i+=1
+#     if i<n:
+#         return i
+#     return -1
+# A=[55,7,8,10,11,15,8,3,2,6]
+# x=8
+# print (A)
+# vitri=Linearsearch(A,len(A),x)
+# if vitri>-1:
+#     print ("Vị trí của",x,"trong A là:",vitri)
+# else: 
+#     print("Không có",x,"trong A")
+
+
+# def TKTT(A,n,x):
+#     i=0
+#     A.append(x)
+#     while A[i]!=x:
+#         i=i+1
+#     return i
+# A=[55,7,9,10,11,15,8,3,2,6]
+# x=100                       
+# print (A)
+# vitri=TKTT(A,len(A),x)
+# if vitri<=len(A)-2:
+#     print ("Vị trí của",x,"trong A là:",vitri+1)
+# else: 
+#     print("Không có",x,"trong A")
+
+
+#----------TÌM KIẾM NHỊ PHÂN----------
+# def binarysearch(A, n, x):
+#     left = 0
+#     right = n - 1
+#     while left <= right :
+#         mid = (left + right) //2
+#         if x == A[mid]:
+#             return mid #tìm thấy x tại mid
+#         if x < A[mid]:
+#             right = mid - 1 
+#         else:
+#             left = mid + 1
+#     return -1 #trong dãy không có x
+# A=[3,5,8,9,12,14,15,17,19,25]
+# x=14             
+# print (A)
+# vitri=binarysearch(A,len(A),x)
+# if vitri>-1:
+#     print ("Vị trí của",x,"trong A là:",vitri+1)
+# else: 
+#     print("Không có",x,"trong A")
+
+

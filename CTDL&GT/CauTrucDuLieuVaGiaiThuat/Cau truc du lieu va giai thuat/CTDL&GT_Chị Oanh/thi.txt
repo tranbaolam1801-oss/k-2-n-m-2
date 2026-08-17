@@ -1,0 +1,20 @@
+class sinhvien:
+    def tinhxeploai(self):
+        if(self.diem1 is not None) and (self.diem2 is not None):
+            self.diemtb=(self.diem1+self.diem2)/2
+        else:
+            print("Chua co diem nen chua tinh duoc trung binh")
+        if diemtb>=8:
+            self.xeploai="gioi"
+        elif diemtb>6.5:
+            self.xeploai="kha"
+        elif diemtb>=5:
+            self.xeploai="trung binh"
+        else:
+            self.xeploai("yeu")
+class DSSV:
+    def tinhdiemtb(self):
+        sv=self.head
+        while sv is not None:
+            sv.tinhxeploai()
+            sv=sv.next
